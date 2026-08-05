@@ -1,0 +1,4 @@
+capsolver-core @ git+https://github.com/capsolver-ai/capsolver-core.git
+capsolver-agent[langchain] @ git+https://github.com/capsolver-ai/capsolver-agent.git
+langchain
+langchain-openai

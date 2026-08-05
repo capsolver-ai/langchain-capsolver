@@ -1,23 +1,9 @@
 # GitHub repository setup
 
-## About
+- Description: `Runnable LangChain and LangGraph examples using the CapSolver Agent library.`
+- Website: `https://docs.capsolver.com/en/guide/ai/agent-tools/`
+- Visibility: `Private` until review is complete
+- Repository type: examples only; no PyPI publishing
+- Required check: `Demo checks`
 
-**Description**
-+Official CapSolver tools for LangChain and LangGraph agents, with typed tool schemas and async execution.
-
-**Website**
-+https://docs.capsolver.com/en/guide/ai/capsolver-for-ai-agents/
-
-**Topics**
-+capsolver, langchain, langgraph, ai-agents, captcha, agent-tools, tool-calling, python, llm, browser-automation
-
-**Suggested settings**
-
-- Default branch: `main`
-- Enable Issues and Discussions
-- Enable secret scanning and Dependabot alerts
-- Require CI before merging to `main`
-- Enable squash merging and automatically delete merged branches
-- Configure PyPI trusted publishing only after the package name is reserved
-
-**Readiness:** `publish-now`
+Topics: `capsolver`, `langchain`, `langgraph`, `ai-agents`, `agent-tools`, `captcha`, `examples`, `python`, `llm`, `function-calling`.

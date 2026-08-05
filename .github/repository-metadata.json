@@ -1,20 +1,9 @@
 {
   "name": "langchain-capsolver",
   "owner": "capsolver-ai",
-  "description": "Official CapSolver tools for LangChain and LangGraph agents, with typed tool schemas and async execution.",
-  "homepage": "https://docs.capsolver.com/en/guide/ai/capsolver-for-ai-agents/",
-  "topics": [
-    "capsolver",
-    "langchain",
-    "langgraph",
-    "ai-agents",
-    "captcha",
-    "agent-tools",
-    "tool-calling",
-    "python",
-    "llm",
-    "browser-automation"
-  ],
-  "visibility": "public",
-  "status": "publish-now"
+  "description": "Runnable LangChain and LangGraph examples using the CapSolver Agent library.",
+  "homepage": "https://docs.capsolver.com/en/guide/ai/agent-tools/",
+  "topics": ["capsolver", "langchain", "langgraph", "ai-agents", "agent-tools", "captcha", "examples", "python", "llm", "function-calling"],
+  "visibility": "private",
+  "status": "demo"
 }

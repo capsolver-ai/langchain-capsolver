@@ -1,5 +1,5 @@
 # Examples
 
-Examples must be runnable and safe to share. Copy .env.example to .env, provide your own keys, and use only pages and accounts you are authorized to automate.
+`quickstart.py` passes the ready-made tools returned by `capsolver_agent.langchain_tools.get_langchain_tools()` directly to LangChain's current `create_agent()` API.
 
-Released adapters should provide minimal setup, token mode, browser recovery where applicable, and structured error handling.
+No `langchain-capsolver` distribution is installed or published. Install the shared CapSolver repositories and LangChain through `requirements.txt`.
