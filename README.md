@@ -1,10 +1,19 @@
 # LangChain + CapSolver Agent examples
 
+
+> [!IMPORTANT]
+> **Legacy integration examples.** This repository uses the retired `capsolver-agent` / `capsolver-core` packages. The examples below are historical references, not the current installation path.
+>
+> For new integrations, use the standalone [CapSolver MCP server](https://github.com/capsolver-ai/capsolver-mcp) and the current [Getting Started](https://docs.capsolver.com/en/guide/mcp/getting-started/), [Tools & Coverage](https://docs.capsolver.com/en/guide/mcp/tools-and-coverage/), and [Troubleshooting](https://docs.capsolver.com/en/guide/mcp/troubleshooting/) guides.
+>
+> `capsolver-mcp` is not a drop-in replacement for the Python imports shown below. These framework examples still need migration and validation before use with the new MCP server.
+
+
 [![Demo repository](https://img.shields.io/badge/type-runnable%20demo-0A7BBB)](#repository-scope)
 [![CI](https://github.com/capsolver-ai/langchain-capsolver/actions/workflows/ci.yml/badge.svg)](https://github.com/capsolver-ai/langchain-capsolver/actions/workflows/ci.yml)
 [![License: ISC](https://img.shields.io/badge/license-ISC-green.svg)](LICENSE)
 
-Runnable LangChain and LangGraph examples using the official [`capsolver-agent`](https://github.com/capsolver-ai/capsolver-agent) library.
+Runnable LangChain and LangGraph examples using the official `capsolver-agent` (retired) library.
 
 > This repository contains examples only. There is no separate `langchain-capsolver` Python package or release lifecycle.
 
@@ -63,9 +72,7 @@ tests/test_demo.py        Offline syntax and repository-scope checks
 
 ## Documentation
 
-- [CapSolver Agent tools](https://docs.capsolver.com/en/guide/ai/agent-tools/)
-- [CapSolver for AI agents](https://docs.capsolver.com/en/guide/ai/capsolver-for-ai-agents/)
-- [CapSolver quick start](https://docs.capsolver.com/en/guide/ai/introduction-and-quick-start/)
+- [Current MCP documentation](https://docs.capsolver.com/en/guide/mcp/overview/)
 - [LangChain agents](https://docs.langchain.com/oss/python/langchain/agents)
 
 ## Responsible use
