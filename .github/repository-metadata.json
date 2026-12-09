@@ -1,9 +1,16 @@
 {
   "name": "langchain-capsolver",
   "owner": "capsolver-ai",
-  "description": "Runnable LangChain and LangGraph examples using the CapSolver Agent library.",
-  "homepage": "https://docs.capsolver.com/en/guide/ai/agent-tools/",
-  "topics": ["capsolver", "langchain", "langgraph", "ai-agents", "agent-tools", "captcha", "examples", "python", "llm", "function-calling"],
-  "visibility": "private",
+  "description": "Use LangChain with CapSolver MCP for account balance checks and inventory label recognition.",
+  "homepage": "https://docs.capsolver.com/en/guide/mcp/overview/",
+  "topics": [
+    "capsolver",
+    "langchain",
+    "mcp",
+    "ocr",
+    "python",
+    "examples"
+  ],
+  "visibility": "public",
   "status": "demo"
 }

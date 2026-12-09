@@ -1,4 +1,5 @@
-capsolver-core @ git+https://github.com/capsolver-ai/capsolver-core.git
-capsolver-agent[langchain] @ git+https://github.com/capsolver-ai/capsolver-agent.git
-langchain
-langchain-openai
+capsolver-mcp>=0.2,<1
+mcp>=1.30,<2
+langchain>=1.5,<2
+langchain-openai>=1.8,<2
+langchain-mcp-adapters>=0.2,<1

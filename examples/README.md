@@ -1,5 +1,6 @@
-# Examples
+# Example files
 
-`quickstart.py` passes the ready-made tools returned by `capsolver_agent.langchain_tools.get_langchain_tools()` directly to LangChain's current `create_agent()` API.
+Run [quickstart.py](quickstart.py) from the repository root using the [Quick start](../README.md#quick-start) instructions.
 
-No `langchain-capsolver` distribution is installed or published. Install the shared CapSolver repositories and LangChain through `requirements.txt`.
+- [label_flow.py](label_flow.py) configures the MCP server and checks provider results.
+- [samples/](samples/) contains the printed inventory labels.
