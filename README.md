@@ -1,10 +1,19 @@
 # LangChain with CapSolver MCP
 
-Use LangChain with CapSolver MCP for account balance checks and inventory label recognition. The example starts the standalone CapSolver MCP server over standard input and output (stdio).
+Give a LangChain agent one CapSolver action at a time through the Model Context Protocol (MCP). Start by asking the agent to check your balance, then try recognizing a bundled inventory label. The example checks that the agent includes the recognized text in its final answer.
+
+| Run mode | What it does | Service usage |
+| --- | --- | --- |
+| Default | Read the CapSolver account balance through the agent. | Live model call, no recognition task. |
+| `--read-label` | Recognize one bundled inventory label. | Live model and image recognition. |
+
+Model calls and image recognition may incur charges. [View the runnable example](examples/quickstart.py).
 
 ## Quick start
 
-Use Python 3.11 or later in the Python 3 series. From a macOS or Linux shell:
+The example starts the MCP server as a local process and communicates over standard input and output (stdio). No MCP server URL is required.
+
+Use Python 3.11 or later in the Python 3 series. Run the commands below in a macOS or Linux shell.
 
 ```bash
 git clone https://github.com/capsolver-ai/langchain-capsolver.git
@@ -13,35 +22,49 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-Export `CAPSOLVER_API_KEY` in your shell. Also set `OPENAI_API_KEY` and `OPENAI_MODEL` to use a model that supports tool calls. See [.env.example](.env.example) for the variable names. The script does not load that file automatically.
+Set `CAPSOLVER_API_KEY`, `OPENAI_API_KEY`, and `OPENAI_MODEL` in the current shell. Choose an OpenAI model that supports tool calls. [`.env.example`](.env.example) lists the variable names. The script reads exported shell variables and does not load this file automatically. Keep real keys out of Git.
 
-### Default run
-
-Ask the model to call the balance tool. This is a read-only provider request. Model usage may incur charges.
+### Check the account balance
 
 ```bash
 .venv/bin/python examples/quickstart.py
 ```
 
-### Live inventory example
+The agent calls the balance tool and prints `CapSolver balance:` followed by the amount. This verifies the model and MCP connection together.
 
-The model calls a tool restricted to the bundled inventory image. The example checks the returned text against the image label. This mode submits a real image-recognition task and may incur a provider charge.
+### Read an inventory label
 
 ```bash
 .venv/bin/python examples/quickstart.py --read-label
 ```
 
-A successful recognition prints `State: ready`, `execution_mode: provider`, and the label text.
+LangChain loads the tools through its MCP adapter. The selected action checks the image-to-text schema and reads one label. The example checks the result against the source filename and checks the agent's final answer.
 
-## How it works
+For example, a matching result for `Paper.png` produces:
 
-The LangChain MCP adapter loads the server tools. The balance and inventory modes expose different actions to the model. The inventory action checks the image-to-text schema, submits the fixed input, and uses the same task ID if it needs to wait. The final model answer must contain the recognized label.
+```text
+State: ready execution_mode: provider Text: paper
+```
 
-The live example uses ordinary printed labels. It does not verify third-party challenge acceptance. If a wait fails after a task ID is returned, check that task before starting another run.
+The selected image can change between runs.
 
-## Files and support
+## Troubleshooting
 
-- [Example files](examples/README.md)
-- [Local tests](tests/)
-- [CapSolver MCP getting started](https://docs.capsolver.com/en/guide/mcp/getting-started/)
+| Symptom | What to check |
+| --- | --- |
+| `Missing configuration` | Export the named variable in the same shell as the run command. |
+| The model request fails | Check access to the model named in `OPENAI_MODEL` and confirm that it supports tool calls. |
+| Waiting for recognition fails after a task ID is returned | Keep the task ID and check the existing task before running again. A new run can submit another billable task. |
+
+## Tests and source
+
+Run the local checks from the repository root. They do not submit paid recognition tasks.
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+- [Example files](examples/README.md) and [sample images](examples/samples/)
+- [MCP connection and result handling](examples/label_flow.py)
+- [CapSolver MCP setup guide](https://docs.capsolver.com/en/guide/mcp/getting-started/)
 - [Support](SUPPORT.md) and [contributing](CONTRIBUTING.md)
