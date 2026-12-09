@@ -1,70 +1,71 @@
-# LangChain with CapSolver MCP
+# LangChain + CapSolver MCP examples
 
-Give a LangChain agent one CapSolver action at a time through the Model Context Protocol (MCP). Start by asking the agent to check your balance, then try recognizing a bundled inventory label. The example checks that the agent includes the recognized text in its final answer.
+[![Demo repository](https://img.shields.io/badge/type-runnable%20demo-0A7BBB)](#repository-scope)
+[![CI](https://github.com/capsolver-ai/langchain-capsolver/actions/workflows/ci.yml/badge.svg)](https://github.com/capsolver-ai/langchain-capsolver/actions/workflows/ci.yml)
+[![License: ISC](https://img.shields.io/badge/license-ISC-green.svg)](LICENSE)
 
-| Run mode | What it does | Service usage |
-| --- | --- | --- |
-| Default | Read the CapSolver account balance through the agent. | Live model call, no recognition task. |
-| `--read-label` | Recognize one bundled inventory label. | Live model and image recognition. |
+Run a LangChain agent that checks the CapSolver balance or reads a bundled inventory label through MCP.
 
-Model calls and image recognition may incur charges. [View the runnable example](examples/quickstart.py).
+> This repository contains examples only. There is no separate `langchain-capsolver` Python package or release lifecycle.
+
+## Repository scope
+
+The LangChain MCP adapter loads the server tools over standard input and output (stdio). Each run exposes one action to the model.
 
 ## Quick start
 
-The example starts the MCP server as a local process and communicates over standard input and output (stdio). No MCP server URL is required.
-
-Use Python 3.11 or later in the Python 3 series. Run the commands below in a macOS or Linux shell.
+Use Python 3.11 or later and a CapSolver API key. The agent also needs an OpenAI key and a model that supports tool calls. Run these commands in a macOS or Linux shell.
 
 ```bash
 git clone https://github.com/capsolver-ai/langchain-capsolver.git
 cd langchain-capsolver
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Set `CAPSOLVER_API_KEY`, `OPENAI_API_KEY`, and `OPENAI_MODEL` in the current shell. Choose an OpenAI model that supports tool calls. [`.env.example`](.env.example) lists the variable names. The script reads exported shell variables and does not load this file automatically. Keep real keys out of Git.
+Export `CAPSOLVER_API_KEY`, `OPENAI_API_KEY`, and `OPENAI_MODEL` in the same shell. See [`.env.example`](.env.example) for the variable names.
 
-### Check the account balance
+Run `python examples/quickstart.py` to check the balance. Add `--read-label` to recognize a label. Both modes call the model. Label recognition may also incur a CapSolver charge.
 
-```bash
-.venv/bin/python examples/quickstart.py
+## Key integration code
+
+```python
+client = MultiServerMCPClient({"inventory": {"transport": "stdio", **server_params()}})
+async with client.session("inventory") as session:
+    adapter = Adapter(await load_mcp_tools(session))
 ```
 
-The agent calls the balance tool and prints `CapSolver balance:` followed by the amount. This verifies the model and MCP connection together.
+See [`examples/quickstart.py`](examples/quickstart.py) for the complete example.
 
-### Read an inventory label
+## What the MCP server provides
 
-```bash
-.venv/bin/python examples/quickstart.py --read-label
-```
+- Account balance and task schemas.
+- Image recognition with a task ID for checking progress and retrieving the result.
 
-LangChain loads the tools through its MCP adapter. The selected action checks the image-to-text schema and reads one label. The example checks the result against the source filename and checks the agent's final answer.
-
-For example, a matching result for `Paper.png` produces:
+## Project layout
 
 ```text
-State: ready execution_mode: provider Text: paper
+examples/quickstart.py   LangChain agent using CapSolver tools
+examples/label_flow.py   MCP setup and result handling
+requirements.txt         LangChain and MCP dependencies
+tests/test_demo.py        Offline syntax and repository-scope checks
+.github/workflows/ci.yml  Demo validation
 ```
 
-The selected image can change between runs.
+## Documentation
 
-## Troubleshooting
+- [Current MCP documentation](https://docs.capsolver.com/en/guide/mcp/overview/)
+- [LangChain agents](https://docs.langchain.com/oss/python/langchain/agents)
 
-| Symptom | What to check |
-| --- | --- |
-| `Missing configuration` | Export the named variable in the same shell as the run command. |
-| The model request fails | Check access to the model named in `OPENAI_MODEL` and confirm that it supports tool calls. |
-| Waiting for recognition fails after a task ID is returned | Keep the task ID and check the existing task before running again. A new run can submit another billable task. |
+## Responsible use
 
-## Tests and source
+Use CapSolver only in lawful, user-authorized, terms-compliant automation. Never commit API keys, cookies, tokens, proxy credentials, or private target data.
 
-Run the local checks from the repository root. They do not submit paid recognition tasks.
+## Contributing and support
 
-```bash
-.venv/bin/python -m unittest discover -s tests -v
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SUPPORT.md](SUPPORT.md), and [SECURITY.md](SECURITY.md).
 
-- [Example files](examples/README.md) and [sample images](examples/samples/)
-- [MCP connection and result handling](examples/label_flow.py)
-- [CapSolver MCP setup guide](https://docs.capsolver.com/en/guide/mcp/getting-started/)
-- [Support](SUPPORT.md) and [contributing](CONTRIBUTING.md)
+## License and attribution
+
+Licensed under the [ISC License](LICENSE). LangChain and LangGraph are third-party projects. This repository is maintained by CapSolver and is not affiliated with or endorsed by LangChain.
