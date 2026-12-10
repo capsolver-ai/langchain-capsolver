@@ -28,6 +28,10 @@ Export `CAPSOLVER_API_KEY`, `OPENAI_API_KEY`, and `OPENAI_MODEL` in the same she
 
 Run `python examples/quickstart.py` to check the balance. Add `--read-label` to recognize a label. Both modes call the model. Label recognition may also incur a CapSolver charge.
 
+## Troubleshooting
+
+If the MCP server does not start, tools are missing, or you run into authentication or task errors, see the [CapSolver MCP troubleshooting guide](https://docs.capsolver.com/en/guide/mcp/troubleshooting/).
+
 ## Key integration code
 
 ```python
